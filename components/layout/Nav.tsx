@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import MagneticButton from '@/components/ui/MagneticButton';
+import { LogIn } from 'lucide-react';
 import MobileMenu from './MobileMenu';
 import { navLinks } from '@/lib/data';
 import clsx from 'clsx';
@@ -69,11 +69,16 @@ export default function Nav() {
             })}
           </nav>
 
-          {/* Right CTA */}
+          {/* Right CTA — Client Login */}
           <div className="hidden md:block">
-            <MagneticButton href="/contact" variant="primary" size="sm">
-              Book a Call →
-            </MagneticButton>
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-ink text-brand-white text-sm font-medium tracking-wide hover:bg-brand-orange transition-colors duration-500 ease-out-expo"
+              data-cursor="hover"
+            >
+              <LogIn className="w-4 h-4" strokeWidth={1.75} />
+              Client Login
+            </Link>
           </div>
 
           {/* Mobile toggle */}

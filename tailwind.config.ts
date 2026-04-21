@@ -17,10 +17,20 @@ const config: Config = {
         'brand-orange-hover': '#FF4A08',
         'brand-gray-bg': '#F4F4F4',
         'brand-gray-line': '#E5E5E5',
+        // Portal palette (dark glassmorphic)
+        'portal-bg': '#0a0a0a',
+        'portal-elevated': '#111111',
+        'portal-accent': '#FF5B1F',
+        'portal-line': 'rgba(255,255,255,0.08)',
+        'portal-line-strong': 'rgba(255,255,255,0.16)',
       },
       fontFamily: {
         display: ['var(--font-clash)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-satoshi)', 'system-ui', 'sans-serif'],
+        // Portal fonts
+        'portal-display': ['var(--font-bricolage)', 'system-ui', 'sans-serif'],
+        'portal-sans': ['var(--font-geist)', 'system-ui', 'sans-serif'],
+        'portal-mono': ['var(--font-jetbrains)', 'ui-monospace', 'monospace'],
       },
       fontSize: {
         hero: ['clamp(3.5rem, 11vw, 10.5rem)', { lineHeight: '0.9', letterSpacing: '-0.03em' }],

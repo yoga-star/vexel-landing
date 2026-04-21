@@ -1,0 +1,275 @@
+/* ==========================================================
+   Portal-scoped styles — isolated under .vexel-portal
+   These styles never leak into the marketing site.
+   ========================================================== */
+
+.vexel-portal {
+  font-family: var(--font-geist), system-ui, sans-serif;
+  min-height: 100vh;
+  background: #0a0a0a;
+  color: #fafafa;
+  color-scheme: dark;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255, 91, 31, 0.08), transparent 60%),
+    radial-gradient(1000px 500px at 90% 10%, rgba(168, 85, 247, 0.05), transparent 60%),
+    radial-gradient(800px 400px at 50% 110%, rgba(59, 130, 246, 0.04), transparent 60%);
+}
+
+/* Noise grain overlay */
+.vexel-portal::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+}
+
+/* ---------- headings ---------- */
+.vexel-portal h1,
+.vexel-portal h2,
+.vexel-portal h3,
+.vexel-portal h4,
+.vexel-portal .display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ---------- glass card ---------- */
+.vexel-portal .glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+}
+
+.vexel-portal .glass-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vexel-portal .glass-hover:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.vexel-portal .elev {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 20px 50px -20px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- mono label ---------- */
+.vexel-portal .label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(250, 250, 250, 0.5);
+}
+
+.vexel-portal .label-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.vexel-portal .label-row::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- inputs ---------- */
+.vexel-portal .input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.925rem;
+  color: #fafafa;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.vexel-portal .input:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.vexel-portal .input:focus {
+  border-color: rgba(255, 91, 31, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(255, 91, 31, 0.18);
+}
+.vexel-portal .input::placeholder {
+  color: rgba(250, 250, 250, 0.3);
+}
+
+.vexel-portal textarea.input {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* ---------- buttons ---------- */
+.vexel-portal .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  border: 1px solid transparent;
+}
+.vexel-portal .btn-primary {
+  background: var(--portal-accent, #ff5b1f);
+  color: #ffffff;
+}
+.vexel-portal .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.vexel-portal .btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fafafa;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.vexel-portal .btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.vexel-portal .btn-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+.vexel-portal .btn-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.25);
+}
+.vexel-portal .btn-success {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+.vexel-portal .btn-success:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.28);
+}
+.vexel-portal .btn-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+.vexel-portal .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- shimmer skeleton ---------- */
+.vexel-portal .shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 1000px 100%;
+  animation: portal-shimmer 1.8s linear infinite;
+  border-radius: 12px;
+}
+@keyframes portal-shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* ---------- scrollbar ---------- */
+.vexel-portal ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.vexel-portal ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.vexel-portal ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.vexel-portal ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- selection ---------- */
+.vexel-portal ::selection {
+  background: var(--portal-accent, #ff5b1f);
+  color: #0a0a0a;
+}
+
+/* ---------- fade in ---------- */
+.vexel-portal .fade-in {
+  animation: portalFade 0.4s ease-out;
+}
+@keyframes portalFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- calendar grid ---------- */
+.vexel-portal .cal-cell {
+  min-height: 110px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 10px;
+  transition: background 0.2s ease;
+}
+.vexel-portal .cal-cell:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.vexel-portal .cal-cell.empty {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.35;
+}
+.vexel-portal .cal-cell.today {
+  outline: 1px solid rgba(255, 91, 31, 0.6);
+  background: rgba(255, 91, 31, 0.05);
+}
+
+/* ---------- status pill ---------- */
+.vexel-portal .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* ---------- mono number ---------- */
+.vexel-portal .mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- scrollbar-hide utility ---------- */
+.vexel-portal .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.vexel-portal .no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}

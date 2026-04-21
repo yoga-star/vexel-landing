@@ -49,8 +49,23 @@ export default function MobileMenu({ open, onClose }: Props) {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.6 }}
-              className="mt-14 pt-8 border-t border-white/10 flex flex-col gap-3"
+              transition={{ delay: 0.65, duration: 0.6 }}
+              className="mt-10 flex"
+            >
+              <Link
+                href="/login"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-orange text-brand-white text-sm font-medium tracking-wide hover:bg-brand-orange-hover transition-colors"
+              >
+                Client Login →
+              </Link>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.75, duration: 0.6 }}
+              className="mt-10 pt-8 border-t border-white/10 flex flex-col gap-3"
             >
               <span className="text-xs uppercase tracking-widest text-white/40">
                 Get in touch
